@@ -1,0 +1,5 @@
+
+---
+int32 messages_received # Mensajes de estados recibidos desde que arranco el monitor
+int32 trips # Trayectos terminados: veces que moving pasa de cierto a falso
+int32 most_visited_floor # Planta en la que más veces se ha detenido el ascensor (-1 si aún no se ha detenido)

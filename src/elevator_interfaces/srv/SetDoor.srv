@@ -1,0 +1,5 @@
+bool open # Cierto para abrir la puerta, falso para cerrarla
+---
+bool success # Cierto si la orden se ha aplicado
+string message # Explicación legible, con el motivo si se rechaza
+bool door_open # Estado de la puerta después de la petición

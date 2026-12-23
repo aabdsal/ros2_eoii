@@ -1,0 +1,8 @@
+int32 target_floor # Planta de destino
+---
+int32 final_floor # Planta en la que se ha detenido la cabina
+float64 elapsed_time # Segundos desde que empezó el trayecto
+float64 floors_travelled # Plantas recorridas en este trayecto
+---
+ElevatorState state # Estado completo del ascensor (mensaje anidado)
+float64 remaining # Plantas que faltan hasta el destino
