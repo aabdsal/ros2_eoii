@@ -10,26 +10,39 @@ class ElevatorMonitor(Node):
         self.run_monitor_subscriber_ = self.create_subscription(ElevatorState, "/elevator/state", self.callback_state_monitor, 10)
         self.run_monitor_service_ = self.create_service(GetStats, "/elevator/get_stats", self.callback_run_monitor)
             
-        self.elevator_state_ = ElevatorState()
+        self.message_received_ = 0
+        self.trips_ = 0
+        self.most_visited_floor_ = -1
+        self.moving_anterior_ = None
+        self.dict_de_visitas_ = {
+            
+        }
         
         self.get_logger().info("ElevatorMonitor has been started.")
 
     # Completar logica
     def callback_state_monitor(self, msg: ElevatorState):
 
-        self.elevator_state_.current_floor = msg.current_floor 
-        self.elevator_state_.position = msg.position 
-        self.elevator_state_.direction = msg.direction 
-        self.elevator_state_.moving = msg.moving 
-        self.elevator_state_.door_open = msg.door_open 
+        # Acumulamos solo las estadisticas que nos interesan
         
-        self.get_logger().info("Counter:  " + str(self.counter_))  
+        self.message_received_ += 1
+        self.trips_ = self.trips_ + 1 if self.moving_anterior_ != msg.moving and self.moving_anterior_ is not None else 0
+
+        if msg.moving == False:
+            self.dict_de_visitas_[msg.current_floor] += 1
+        
+        self.moving_anterior_ = msg.moving
         
     def callback_run_monitor(self, request: GetStats.Request, response: GetStats.Response):
         
-        response.message_received =  
-        response.trips =
-        response.most_visited_floor =
+        response.message_received = self.message_received_
+        response.trips = self.trips_
+
+        max_visitas = 0 
+        for i in len(self.dict_de_visitas_):
+            if self.dict_de_visitas_[i] > max_visitas:
+                max_visitas = self.dict_de_visitas_[i]
+                response.most_visited_floor = i
         
         return response
 
