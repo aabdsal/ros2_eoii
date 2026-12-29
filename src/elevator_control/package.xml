@@ -7,6 +7,10 @@
   <maintainer email="aabdsal@upv.edu.es">aliabdelhamid</maintainer>
   <license>TODO: License declaration</license>
 
+  <depend>rclpy</depend>
+  <depend>action_msgs</depend>
+  <depend>elevator_interfaces</depend>
+
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>
